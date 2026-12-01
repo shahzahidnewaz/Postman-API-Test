@@ -1,0 +1,24 @@
+{
+  "name": "newman",
+  "version": "1.0.0",
+  "description": "[![DummyJSON API Tests](https://github.com/shahzahidnewaz/Postman-API-Test/actions/workflows/api-tests.yml/badge.svg)](https://github.com/shahzahidnewaz/Postman-API-Test/actions/workflows/api-tests.yml)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "newman": "^6.2.3"
+  },
+  "devDependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shahzahidnewaz/Postman-API-Test.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shahzahidnewaz/Postman-API-Test/issues"
+  },
+  "homepage": "https://github.com/shahzahidnewaz/Postman-API-Test#readme"
+}
