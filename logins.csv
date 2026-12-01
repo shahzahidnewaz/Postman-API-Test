@@ -1,0 +1,4 @@
+csvUser,csvPass,expectedStatus
+emilys,emilyspass,200
+emilys,wrong,400
+,emilyspass,400

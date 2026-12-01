@@ -1,0 +1,40 @@
+name: DummyJSON API Tests
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - "**"
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Newman and HTML Extra reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run full Postman collection
+        run: newman run collection.json -r cli,htmlextra --reporter-htmlextra-export newman/api-test-report.html
+
+      - name: Run data-driven tests with logins.csv
+        run: newman run collection.json --folder "06 Data Driven" -d logins.csv -r cli,htmlextra --reporter-htmlextra-export newman/data-driven-report.html
+
+      - name: Upload Newman HTML reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-html-reports
+          path: newman/*.html
+          retention-days: 30
